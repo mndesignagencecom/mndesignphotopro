@@ -1,0 +1,7 @@
+{
+  "name": "MNDesign Photo (by Nixon-3D)",
+  "description": "A high-end platform to transform your personal photos into professional artisanal frames. Features an AI-powered visualization tool to preview your photos in realistic living spaces.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

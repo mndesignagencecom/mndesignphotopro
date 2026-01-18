@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MNDesign Photo – Restauration & Impression Photo</title>
+    
+    <!-- PWA & Mobile Meta -->
+    <meta name="theme-color" content="#0A0A0A">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="https://i.ibb.co/MD2KKfQr/Logo-pour-mon-site.png">
+    <link rel="manifest" href="manifest.json">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        :root { --gold-primary: #BF953F; --gold-light: #FCF6BA; --gold-dark: #AA771C; }
+        body { font-family: 'Inter', sans-serif; background-color: #0A0A0A; color: #F5F5F0; margin: 0; overflow-x: hidden; }
+        .gold-text { background: linear-gradient(to right, var(--gold-primary), var(--gold-light), var(--gold-dark)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .bg-gold { background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-dark) 100%); }
+        
+        #splash-screen {
+            position: fixed; inset: 0; z-index: 9999; background: #0A0A0A;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: opacity 0.6s ease-in-out, visibility 0.6s;
+        }
+        .splash-logo {
+            width: 120px; height: auto;
+            filter: drop-shadow(0 0 30px rgba(191, 149, 63, 0.4));
+            animation: pulse 2s infinite ease-in-out;
+        }
+        @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.05); opacity: 1; } }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "express": "https://esm.sh/express@^5.2.1",
+    "dotenv": "https://esm.sh/dotenv@^17.2.3",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "@google/genai": "https://esm.sh/@google/genai@^1.37.0",
+    "vite": "https://esm.sh/vite@^7.3.1",
+    "cors": "https://esm.sh/cors@^2.8.5"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="splash-screen">
+        <img src="https://i.ibb.co/MD2KKfQr/Logo-pour-mon-site.png" class="splash-logo" alt="MNDesign Logo">
+        <p id="splash-status" style="margin-top: 24px; font-size: 11px; letter-spacing: 0.4em; color: #BF953F; text-transform: uppercase; font-weight: 600; text-align: center;">Initialisation Laboratoire</p>
+    </div>
+
+    <div id="root"></div>
+
+    <!-- Modification ici : utilisation d'un chemin relatif pour index.tsx -->
+    <script type="module" src="./index.tsx"></script>
+
+    <script>
+        window.hideMNSplash = () => {
+            const splash = document.getElementById('splash-screen');
+            if (splash) {
+                splash.style.opacity = '0';
+                setTimeout(() => {
+                    splash.style.display = 'none';
+                }, 600);
+            }
+        };
+    </script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>

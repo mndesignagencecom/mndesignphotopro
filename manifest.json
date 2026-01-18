@@ -1,0 +1,23 @@
+{
+  "name": "MNDesign Photo",
+  "short_name": "MNDesign",
+  "description": "L'excellence du rendu photo professionnel par Nixon-3D.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0A0A",
+  "theme_color": "#0A0A0A",
+  "icons": [
+    {
+      "src": "https://i.ibb.co/MD2KKfQr/Logo-pour-mon-site.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://i.ibb.co/MD2KKfQr/Logo-pour-mon-site.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
